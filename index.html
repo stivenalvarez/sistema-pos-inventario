@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sutvariedades PRO - Sistema Completo de Gestión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #059669;
+            --accent: #dc2626;
+            --warning: #d97706;
+            --success: #10b981;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .smooth-bounce {
+            animation: smoothBounce 0.6s ease-out;
+        }
+        
+        @keyframes smoothBounce {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .counter-professional {
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-professional {
+            background: var(--gradient);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .btn-professional:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-professional:active {
+            transform: translateY(0);
+        }
+        
+        .btn-professional:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .scanner-active {
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { border-color: #10b981; }
+            50% { border-color: #34d399; }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+            transform: translateX(500px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-area, .print-area * {
+                visibility: visible;
+            }
+            .print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 80mm;
+            }
+        }
+    
+.header-dark { background-color: #38465a !important; }
+.header-dark h1, .header-dark p { color: #ffffff !important; }
+        </style>
+</head>
+<body>
+    <div id="app" class="min-h-screen">
+        <!-- Header -->
+        <header class="shadow-lg mb-8 header-dark">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-store text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">SUTVARIEDADES PRO</h1>
+                            <p class="text-sm text-gray-600">Sistema Completo de Gestión</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="flex space-x-2">
+                        <button onclick="showSection('dashboard')" class="btn-professional">
+                            <i class="fas fa-home mr-2"></i>Inicio
+                        </button>
+                        <button onclick="showSection('pos')" class="btn-professional">
+                            <i class="fas fa-cash-register mr-2"></i>Punto de Venta
+                        </button>
+                        <button onclick="showSection('inventory')" class="btn-professional">
+                            <i class="fas fa-boxes mr-2"></i>Inventario
+                        </button>
+                        <button onclick="showSection('reports')" class="btn-professional">
+                            <i class="fas fa-chart-bar mr-2"></i>Reportes
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD PRINCIPAL -->
+        <section id="dashboard" class="section container mx-auto px-6">
+            <!-- Welcome Section -->
+            <div class="glass-card rounded-2xl p-8 mb-8 text-center">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl flex items-center justify-center mr-4">
+                        <i class="fas fa-store text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800">SUTVARIEDADES PRO</h1>
+                        <p class="text-gray-600">Sistema Completo de Gestión Comercial</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <div class="text-2xl font-bold text-green-600" id="todaySales">$0</div>
+                        <div class="text-sm text-gray-600">Ventas Hoy</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <div class="text-2xl font-bold text-blue-600" id="todayTransactions">0</div>
+                        <div class="text-sm text-gray-600">Transacciones</div>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <div class="text-2xl font-bold text-purple-600" id="totalProducts">0</div>
+                        <div class="text-sm text-gray-600">Productos</div>
+                    </div>
+                    <div class="bg-orange-50 rounded-lg p-4">
+                        <div class="text-2xl font-bold text-orange-600" id="lowStockAlert">0</div>
+                        <div class="text-sm text-gray-600">Stock Bajo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulos Principales -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Punto de Venta -->
+                <div onclick="showSection('pos')" class="glass-card rounded-2xl p-6 hover-lift cursor-pointer group">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                            <i class="fas fa-cash-register text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Punto de Venta</h3>
+                            <p class="text-sm text-gray-600">Procesar ventas y pagos</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-green-600 font-medium">
+                        <i class="fas fa-barcode mr-2"></i>Escáner Activo
+                    </div>
+                </div>
+
+                <!-- Inventario -->
+                <div onclick="showSection('inventory')" class="glass-card rounded-2xl p-6 hover-lift cursor-pointer group">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center group-hover:bg-purple-200 transition-colors">
+                            <i class="fas fa-boxes text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Inventario</h3>
+                            <p class="text-sm text-gray-600">Gestionar productos</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-purple-600 font-medium" id="inventoryStatus">
+                        <i class="fas fa-cubes mr-2"></i>Cargando...
+                    </div>
+                </div>
+
+                <!-- Reportes -->
+                <div onclick="showSection('reports')" class="glass-card rounded-2xl p-6 hover-lift cursor-pointer group">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center group-hover:bg-orange-200 transition-colors">
+                            <i class="fas fa-chart-bar text-orange-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Reportes</h3>
+                            <p class="text-sm text-gray-600">Estadísticas y análisis</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-orange-600 font-medium" id="salesStatus">
+                        <i class="fas fa-chart-line mr-2"></i>Cargando...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acciones Rápidas -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-bolt text-blue-600 mr-2"></i>Acciones Rápidas
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="showSection('pos')" class="btn-professional text-center py-4">
+                        <i class="fas fa-shopping-cart mb-2 text-lg block"></i>
+                        <span class="text-sm">Nueva Venta</span>
+                    </button>
+                    <button onclick="openQuickProductModal()" class="bg-green-500 hover:bg-green-600 text-white rounded-lg py-4 px-4 transition-colors text-center">
+                        <i class="fas fa-plus mb-2 text-lg block"></i>
+                        <span class="text-sm">Producto Rápido</span>
+                    </button>
+                    <button onclick="showSection('inventory')" class="bg-purple-500 hover:bg-purple-600 text-white rounded-lg py-4 px-4 transition-colors text-center">
+                        <i class="fas fa-box mb-2 text-lg block"></i>
+                        <span class="text-sm">Ver Inventario</span>
+                    </button>
+                    <button onclick="showSection('reports')" class="bg-orange-500 hover:bg-orange-600 text-white rounded-lg py-4 px-4 transition-colors text-center">
+                        <i class="fas fa-chart-line mb-2 text-lg block"></i>
+                        <span class="text-sm">Ver Reportes</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Punto de Venta -->
+        <section id="pos" class="section hidden container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Scanner y Productos -->
+                <div class="lg:col-span-2">
+                    <div class="glass-card rounded-2xl p-6 mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-barcode text-blue-600 mr-3"></i>
+                            Escáner de Códigos de Barras
+                        </h2>
+                        
+                        <div class="relative mb-4">
+                            <input 
+                                type="text" 
+                                id="barcodeInput" 
+                                placeholder="Escanee o escriba el código de barras..."
+                                class="w-full p-4 border-2 border-gray-300 rounded-xl text-lg focus:border-blue-500 focus:outline-none transition-colors scanner-active"
+                                autocomplete="off"
+                            >
+                            <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                                <i class="fas fa-barcode text-green-500 text-xl animate-pulse"></i>
+                            </div>
+                        
+                        <!-- Búsqueda por nombre (para productos sin código) -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Buscar producto por nombre</label>
+                            <div class="flex gap-2">
+                                <input 
+                                    type="text" 
+                                    id="nameSearchInput" 
+                                    list="productOptions"
+                                    placeholder="Ej: Lápiz, Hoja, Silicona..." 
+                                    class="w-full p-3 border-2 border-gray-300 rounded-xl text-base focus:border-blue-500 focus:outline-none transition-colors"
+                                    autocomplete="off"
+                                >
+                                <button onclick="addProductByName()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 rounded-lg font-semibold">
+                                    Agregar
+                                </button>
+                            </div>
+                            <datalist id="productOptions"></datalist>
+                            <p class="text-xs text-gray-500 mt-1">Consejo: escribe parte del nombre y elige en la lista.</p>
+                        </div>
+</div>
+                        
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <button onclick="openQuickProductModal()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                <i class="fas fa-plus mr-2"></i>Agregar Producto Rápido
+                            </button>
+                            <button onclick="clearBarcode()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                <i class="fas fa-broom mr-2"></i>Limpiar
+                            </button>
+                        </div>
+                        
+                        <div id="scannerFeedback" class="hidden p-4 rounded-lg mb-4"></div>
+                    </div>
+                </div>
+
+                <!-- Carrito -->
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl p-6 sticky top-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center justify-between">
+                            <span><i class="fas fa-shopping-cart text-blue-600 mr-2"></i>Carrito</span>
+                            <button onclick="clearCart()" class="text-red-500 hover:text-red-600">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </h3>
+                        
+                        <div id="cartItems" class="space-y-3 mb-6 max-h-96 overflow-y-auto">
+                            <div class="text-center text-gray-500 py-8">
+                                <i class="fas fa-shopping-cart text-4xl mb-3 opacity-50"></i>
+                                <p>Carrito vacío</p>
+                                <p class="text-sm">Escanee productos para agregar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t pt-4 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">Total:</span>
+                                <span id="cartTotal" class="text-2xl font-bold text-blue-600">$0</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-600">
+                                <span>Items:</span>
+                                <span id="cartCount">0</span>
+                            </div>
+                        </div>
+                        
+                        <button id="processPaymentBtn" onclick="processPayment()" 
+                                class="w-full bg-green-500 hover:bg-green-600 text-white py-4 px-6 rounded-xl font-bold text-lg mt-6 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+                            <i class="fas fa-credit-card mr-2"></i>Procesar Pago
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventario -->
+        <section id="inventory" class="section hidden container mx-auto px-6">
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        <i class="fas fa-boxes text-blue-600 mr-3"></i>Inventario de Productos
+                    </h2>
+                    <button onclick="addNewProduct()" class="btn-professional">
+                        <i class="fas fa-plus mr-2"></i>Nuevo Producto
+                    </button>
+                </div>
+                
+                <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Productos se cargarán aquí -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reportes -->
+        <section id="reports" class="section hidden container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Reporte de Ventas -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-chart-line text-green-600 mr-2"></i>Ventas del Día
+                    </h3>
+                    <div id="salesReport" class="space-y-4">
+                        <!-- Reporte se carga aquí -->
+                    </div>
+                    <canvas id="salesChart" width="400" height="200" class="mt-6"></canvas>
+                </div>
+                
+                <!-- Reporte de Inventario -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-warehouse text-blue-600 mr-2"></i>Estado del Inventario
+                    </h3>
+                    <div id="inventoryReport" class="space-y-4">
+                        <!-- Reporte se carga aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Pago -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-cash-register text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Procesar Pago</h3>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Total a pagar:</span>
+                        <span id="totalAmount" class="text-2xl font-bold text-blue-600">$0</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">Dinero recibido</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 font-bold">$</span>
+                        <input 
+                            type="number" 
+                            id="receivedAmount" 
+                            placeholder="0"
+                            step="0.01"
+                            class="w-full pl-8 pr-4 py-3 border-2 border-gray-300 rounded-lg text-lg font-semibold focus:border-green-500 focus:outline-none transition-colors"
+                        >
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 rounded-lg p-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Cambio a devolver:</span>
+                        <span id="changeAmount" class="text-2xl font-bold text-green-600">$0</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button onclick="closePaymentModal()" 
+                            class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-6 rounded-lg font-semibold transition-colors">
+                        Cancelar
+                    </button>
+                    <button id="completeSale" onclick="completeSale()" 
+                            class="flex-1 bg-gray-400 text-white py-3 px-6 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed" 
+                            disabled>
+                        Completar Venta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Producto Rápido -->
+    <div id="quickProductModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Agregar Producto Rápido</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre del producto</label>
+                    <input type="text" id="quickProductName" 
+                           class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none" 
+                           placeholder="Ej: Galletas Festival">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Precio</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                        <input type="number" id="quickProductPrice" step="0.01"
+                               class="w-full pl-8 pr-4 p-3 border rounded-lg focus:border-blue-500 focus:outline-none" 
+                               placeholder="0.00">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Cantidad</label>
+                    <input type="number" id="quickProductQuantity" value="1" min="1"
+                           class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none">
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button onclick="closeQuickProductModal()" 
+                            class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        Cancelar
+                    </button>
+                    <button onclick="addProductToPOS()" 
+                            class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        Agregar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área de impresión (oculta) -->
+    <div id="invoiceArea" class="print-area hidden"></div>
+
+    <!-- Notificaciones -->
+    <div id="notification" class="notification">
+        <div class="bg-white border-l-4 border-blue-500 shadow-lg rounded-lg p-4">
+            <div class="flex items-center">
+                <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                <span id="notificationText">Mensaje</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let products = [];
+        let cart = [];
+        let invoiceCounter = 1;
+
+        // Productos predefinidos con códigos de barras reales
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Gaseosa Coca Cola 350ml",
+                barcode: "7702001011154",
+                price: 2500,
+                stock: 50,
+                category: "Bebidas"
+            },
+            {
+                id: 2,
+                name: "Galletas Festival 210g",
+                barcode: "7702001084036",
+                price: 3200,
+                stock: 30,
+                category: "Comida"
+            },
+            {
+                id: 3,
+                name: "Cuaderno Scribe 100 hojas",
+                barcode: "7702180504201",
+                price: 4500,
+                stock: 25,
+                category: "Papelería"
+            },
+            {
+                id: 4,
+                name: "Bolígrafo BIC Cristal",
+                barcode: "7702180301024",
+                price: 1200,
+                stock: 100,
+                category: "Papelería"
+            },
+            {
+                id: 5,
+                name: "Detergente Ariel 500g",
+                barcode: "7501001172367",
+                price: 8500,
+                stock: 20,
+                category: "Hogar"
+            },
+            {
+                id: 6,
+                name: "Arroz Diana 500g",
+                barcode: "7702001011895",
+                price: 1800,
+                stock: 40,
+                category: "Comida"
+            },
+            {
+                id: 7,
+                name: "Papel Higiénico Familia x4",
+                barcode: "7702001033119",
+                price: 6200,
+                stock: 15,
+                category: "Hogar"
+            },
+            {
+                id: 8,
+                name: "Chicles Trident 12 unidades",
+                barcode: "7702001045235",
+                price: 2800,
+                stock: 35,
+                category: "Dulces"
+            }
+        ];
+
+        // Inicializar la aplicación
+        function initializeApp() {
+            console.log('Inicializando aplicación...');
+            loadProducts();
+            renderNameSearchOptions();
+            loadCartForPOS();
+            updateDashboardStats();
+            showSection('dashboard');
+        }
+
+        // Cargar productos
+        function loadProducts() {
+            const savedProducts = localStorage.getItem('products');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+            } else {
+                products = [...defaultProducts];
+                localStorage.setItem('products', JSON.stringify(products));
+            }
+            console.log('Productos cargados:', products.length);
+        }
+
+        // Mostrar sección
+        function showSection(sectionId) {
+            console.log('Mostrando sección:', sectionId);
+            
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Mostrar sección seleccionada
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                
+                if (sectionId === 'pos') {
+                    setTimeout(() => {
+                        const barcodeInput = document.getElementById('barcodeInput');
+                        if (barcodeInput) {
+                            barcodeInput.focus();
+                        }
+                    }, 100);
+                    loadCartForPOS();
+                } else if (sectionId === 'inventory') {
+                    displayProducts();
+                } else if (sectionId === 'reports') {
+                    generateSalesReport();
+                    generateInventoryReport();
+                } else if (sectionId === 'dashboard') {
+                    updateDashboardStats();
+                }
+            }
+        }
+
+        // Actualizar estadísticas del dashboard
+        function updateDashboardStats() {
+            const sales = JSON.parse(localStorage.getItem('sales') || '[]');
+            const today = new Date().toDateString();
+            const todaySales = sales.filter(sale => new Date(sale.date).toDateString() === today);
+            
+            const totalSales = todaySales.reduce((sum, sale) => sum + sale.total, 0);
+            const totalTransactions = todaySales.length;
+            const lowStockProducts = products.filter(p => p.stock < 5);
+            
+            // Actualizar estadísticas en dashboard
+            const todaySalesEl = document.getElementById('todaySales');
+            const todayTransactionsEl = document.getElementById('todayTransactions');
+            const totalProductsEl = document.getElementById('totalProducts');
+            const lowStockAlertEl = document.getElementById('lowStockAlert');
+            
+            if (todaySalesEl) todaySalesEl.textContent = formatCurrency(totalSales);
+            if (todayTransactionsEl) todayTransactionsEl.textContent = totalTransactions;
+            if (totalProductsEl) totalProductsEl.textContent = products.length;
+            if (lowStockAlertEl) {
+                lowStockAlertEl.textContent = lowStockProducts.length;
+                if (lowStockProducts.length > 0) {
+                    lowStockAlertEl.classList.add('text-red-600');
+                    lowStockAlertEl.classList.remove('text-orange-600');
+                }
+            }
+            
+            // Actualizar estados en cards
+            const inventoryStatus = document.getElementById('inventoryStatus');
+            const salesStatus = document.getElementById('salesStatus');
+            
+            if (inventoryStatus) {
+                inventoryStatus.innerHTML = `<i class="fas fa-cubes mr-2"></i>${products.length} Productos`;
+            }
+            
+            if (salesStatus) {
+                salesStatus.innerHTML = `<i class="fas fa-chart-line mr-2"></i>${formatCurrency(totalSales)} Hoy`;
+            }
+        }
+
+        // Procesar código de barras
+        function processBarcode(barcode) {
+            console.log('Procesando código:', barcode);
+            
+            if (!barcode || barcode.length < 6) {
+                showNotification('Código de barras inválido', 'error');
+                return;
+            }
+
+            const product = products.find(p => p.barcode === barcode);
+            
+            if (product) {
+                if (product.stock > 0) {
+                    addToCart(product, 1);
+                    document.getElementById('barcodeInput').value = '';
+                    showNotification(`${product.name} agregado al carrito`, 'success');
+                } else {
+                    showNotification(`${product.name} sin stock disponible`, 'error');
+                }
+            } else {
+                showNotification('Producto no encontrado', 'error');
+                setTimeout(() => {
+                    document.getElementById('barcodeInput').value = '';
+                }, 2000);
+            }
+        }
+
+        // Agregar producto al carrito
+        function addToCart(product, quantity) {
+            console.log('Agregando al carrito:', product.name, 'x', quantity);
+            
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                const newQuantity = existingItem.quantity + quantity;
+                if (product.stock && newQuantity > product.stock) {
+                    showNotification(`Stock insuficiente. Disponible: ${product.stock}`, 'error');
+                    return;
+                }
+                existingItem.quantity = newQuantity;
+            } else {
+                if (product.stock && quantity > product.stock) {
+                    showNotification(`Stock insuficiente. Disponible: ${product.stock}`, 'error');
+                    return;
+                }
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: quantity,
+                    barcode: product.barcode
+                });
+            }
+            
+            loadCartForPOS();
+        }
+
+        // Cargar carrito en POS
+        function loadCartForPOS() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalSpan = document.getElementById('cartTotal');
+            const cartCountSpan = document.getElementById('cartCount');
+            const processPaymentBtn = document.getElementById('processPaymentBtn');
+            
+            if (!cartItemsDiv) return;
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <i class="fas fa-shopping-cart text-4xl mb-3 opacity-50"></i>
+                        <p>Carrito vacío</p>
+                        <p class="text-sm">Escanee productos para agregar</p>
+                    </div>
+                `;
+                cartTotalSpan.textContent = '$0';
+                cartCountSpan.textContent = '0';
+                processPaymentBtn.disabled = true;
+                processPaymentBtn.classList.add('bg-gray-400');
+                processPaymentBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+            } else {
+                let html = '';
+                let total = 0;
+                let totalItems = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    totalItems += item.quantity;
+                    
+                    html += `
+                        <div class="bg-gray-50 rounded-lg p-3 border">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium text-gray-800 text-sm leading-tight flex-1">${item.name}</h4>
+                                <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700 ml-2">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="updateCartQuantity('${item.id}', ${item.quantity - 1})" 
+                                            class="w-6 h-6 bg-gray-200 hover:bg-gray-300 rounded text-xs font-bold flex items-center justify-center">
+                                        -
+                                    </button>
+                                    <span class="font-semibold px-2">${item.quantity}</span>
+                                    <button onclick="updateCartQuantity('${item.id}', ${item.quantity + 1})" 
+                                            class="w-6 h-6 bg-gray-200 hover:bg-gray-300 rounded text-xs font-bold flex items-center justify-center">
+                                        +
+                                    </button>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-gray-600">${formatCurrency(item.price)} c/u</div>
+                                    <div class="font-bold text-blue-600">${formatCurrency(itemTotal)}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                cartItemsDiv.innerHTML = html;
+                cartTotalSpan.textContent = formatCurrency(total);
+                cartCountSpan.textContent = totalItems.toString();
+                
+                processPaymentBtn.disabled = false;
+                processPaymentBtn.classList.remove('bg-gray-400');
+                processPaymentBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+            }
+        }
+
+        // Actualizar cantidad en carrito
+        function updateCartQuantity(productId, newQuantity) {
+            const pid = String(productId);
+            if (newQuantity <= 0) {
+                removeFromCart(pid);
+                return;
+            }
+            const cartItem = cart.find(item => String(item.id) === pid);
+            if (cartItem) {
+                const product = products.find(p => String(p.id) === pid);
+                if (product && typeof product.stock === 'number' && newQuantity > product.stock) {
+                    showNotification(`Stock máximo: ${product.stock}`, 'error');
+                    return;
+                }
+                cartItem.quantity = newQuantity;
+                loadCartForPOS();
+            }
+        }
+
+        // Remover del carrito
+        function removeFromCart(productId) {
+            const pid = String(productId);
+            cart = cart.filter(item => String(item.id) !== pid);
+            loadCartForPOS();
+            showNotification('Producto removido del carrito', 'success');
+        }
+
+        // Limpiar carrito
+        function clearCart() {
+            if (cart.length === 0) return;
+            
+            if (confirm('¿Está seguro de limpiar el carrito?')) {
+                cart = [];
+                loadCartForPOS();
+                showNotification('Carrito limpiado', 'success');
+            }
+        }
+
+        // Limpiar código de barras
+        function clearBarcode() {
+            document.getElementById('barcodeInput').value = '';
+            document.getElementById('barcodeInput').focus();
+        }
+
+        // Procesar pago
+        function processPayment() {
+            if (cart.length === 0) {
+                showNotification('El carrito está vacío', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Mostrar modal de pago
+            const modal = document.getElementById('paymentModal');
+            document.getElementById('totalAmount').textContent = formatCurrency(total);
+            document.getElementById('receivedAmount').value = '';
+            document.getElementById('changeAmount').textContent = '$0';
+            
+            const completeSaleBtn = document.getElementById('completeSale');
+            completeSaleBtn.disabled = true;
+            completeSaleBtn.classList.add('bg-gray-400');
+            completeSaleBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+            
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('receivedAmount').focus();
+            }, 100);
+        }
+
+        // Calcular cambio
+        function calculateChange() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const received = parseFloat(document.getElementById('receivedAmount').value) || 0;
+            const change = received - total;
+            
+            document.getElementById('changeAmount').textContent = formatCurrency(Math.max(0, change));
+            
+            const completeSaleBtn = document.getElementById('completeSale');
+            const receivedInput = document.getElementById('receivedAmount');
+            
+            if (received >= total && total > 0) {
+                completeSaleBtn.disabled = false;
+                completeSaleBtn.classList.remove('bg-gray-400');
+                completeSaleBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+                
+                receivedInput.classList.remove('border-red-500');
+                receivedInput.classList.add('border-green-500');
+            } else {
+                completeSaleBtn.disabled = true;
+                completeSaleBtn.classList.add('bg-gray-400');
+                completeSaleBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+                
+                if (received > 0 && received < total) {
+                    receivedInput.classList.add('border-red-500');
+                    receivedInput.classList.remove('border-green-500');
+                } else {
+                    receivedInput.classList.remove('border-red-500', 'border-green-500');
+                }
+            }
+        }
+
+        // Completar venta
+        function completeSale() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const received = parseFloat(document.getElementById('receivedAmount').value) || 0;
+            const change = received - total;
+            
+            if (received < total) {
+                showNotification('Dinero insuficiente para completar la venta', 'error');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showNotification('No hay productos en el carrito', 'error');
+                return;
+            }
+            
+            // Crear venta
+            const sale = {
+                id: Date.now(),
+                invoiceNumber: invoiceCounter++,
+                date: new Date().toISOString(),
+                items: [...cart],
+                total: total,
+                received: received,
+                change: change,
+                cashier: 'Cajero Principal'
+            };
+            
+            // Guardar venta
+            const sales = JSON.parse(localStorage.getItem('sales') || '[]');
+            sales.push(sale);
+            localStorage.setItem('sales', JSON.stringify(sales));
+            localStorage.setItem('invoiceCounter', invoiceCounter.toString());
+            
+            // Actualizar inventario
+            updateInventoryAfterSale();
+            
+            // Generar factura
+            generateInvoice(sale);
+            
+            // Limpiar carrito
+            cart = [];
+            loadCartForPOS();
+            
+            // Cerrar modal
+            closePaymentModal();
+            
+            showNotification(`¡Venta completada exitosamente! Cambio: ${formatCurrency(change)}`, 'success');
+        }
+
+        // Cerrar modal de pago
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('receivedAmount').value = '';
+            document.getElementById('changeAmount').textContent = '$0';
+        }
+
+        // Actualizar inventario después de venta
+        function updateInventoryAfterSale() {
+            cart.forEach(cartItem => {
+                const product = products.find(p => p.id === cartItem.id);
+                if (product && product.stock) {
+                    product.stock -= cartItem.quantity;
+                }
+            });
+            localStorage.setItem('products', JSON.stringify(products));
+        }
+
+        // Generar factura
+        function generateInvoice(sale) {
+            const invoiceHtml = `
+                <div style="width: 80mm; font-family: monospace; font-size: 12px; line-height: 1.3;">
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <h2 style="margin: 0; font-size: 16px;">SUTVARIEDADES</h2>
+                        <p style="margin: 2px 0;">Calle 123 #45-67</p>
+                        <p style="margin: 2px 0;">Tel: 123-456-7890</p>
+                        <p style="margin: 2px 0;">NIT: 123456789-1</p>
+                    </div>
+                    
+                    <div style="border-top: 1px dashed #000; padding-top: 5px; margin-bottom: 10px;">
+                        <p style="margin: 2px 0;">Factura No: ${sale.invoiceNumber.toString().padStart(6, '0')}</p>
+                        <p style="margin: 2px 0;">Fecha: ${new Date(sale.date).toLocaleString('es-CO')}</p>
+                        <p style="margin: 2px 0;">Cajero: ${sale.cashier}</p>
+                    </div>
+                    
+                    <div style="border-top: 1px dashed #000; padding-top: 5px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #000;">
+                                    <th style="text-align: left; padding: 2px 0;">PRODUCTO</th>
+                                    <th style="text-align: center; padding: 2px 0;">CANT</th>
+                                    <th style="text-align: right; padding: 2px 0;">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sale.items.map(item => `
+                                    <tr>
+                                        <td style="padding: 2px 0;">${item.name}</td>
+                                        <td style="text-align: center; padding: 2px 0;">${item.quantity}</td>
+                                        <td style="text-align: right; padding: 2px 0;">${formatCurrency(item.price * item.quantity)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" style="font-size: 10px; color: #666; padding: 0 0 4px 0;">
+                                            ${formatCurrency(item.price)} x ${item.quantity}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="border-top: 1px dashed #000; padding-top: 5px; margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong>TOTAL:</strong>
+                            <strong>${formatCurrency(sale.total)}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Recibido:</span>
+                            <span>${formatCurrency(sale.received)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Cambio:</span>
+                            <span>${formatCurrency(sale.change)}</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; border-top: 1px dashed #000; padding-top: 10px; margin-top: 10px;">
+                        <p style="margin: 2px 0; font-size: 10px;">¡Gracias por su compra!</p>
+                        <p style="margin: 2px 0; font-size: 10px;">¡Vuelva pronto!</p>
+                    </div>
+                </div>
+            `;
+            
+            // Mostrar en área de impresión y abrir ventana de impresión
+            const invoiceArea = document.getElementById('invoiceArea');
+            invoiceArea.innerHTML = invoiceHtml;
+            
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        }
+
+        // Modal de producto rápido
+        function openQuickProductModal() {
+            const modal = document.getElementById('quickProductModal');
+            modal.classList.remove('hidden');
+            
+            // Limpiar campos
+            document.getElementById('quickProductName').value = '';
+            document.getElementById('quickProductPrice').value = '';
+            document.getElementById('quickProductQuantity').value = '1';
+            
+            setTimeout(() => {
+                document.getElementById('quickProductName').focus();
+            }, 100);
+        }
+
+        function closeQuickProductModal() {
+            document.getElementById('quickProductModal').classList.add('hidden');
+        }
+
+        function addProductToPOS() {
+            const name = document.getElementById('quickProductName').value.trim();
+            const price = parseFloat(document.getElementById('quickProductPrice').value);
+            const quantity = parseInt(document.getElementById('quickProductQuantity').value) || 1;
+            
+            if (!name || !price || price <= 0) {
+                showNotification('Nombre y precio válido son requeridos', 'error');
+                return;
+            }
+            
+            if (quantity <= 0) {
+                showNotification('La cantidad debe ser mayor a 0', 'error');
+                return;
+            }
+            
+            const product = {
+                id: 'quick_' + Date.now(),
+                name: name,
+                price: price,
+                barcode: null,
+                stock: null // Productos rápidos sin límite de stock
+            };
+            
+            addToCart(product, quantity);
+            closeQuickProductModal();
+            showNotification(`${name} x${quantity} agregado al carrito`, 'success');
+        }
+
+        // Mostrar productos en inventario
+        
+function displayProducts() {
+    const productsList = document.getElementById('productsList');
+    if (!productsList) return;
+    let inner = '';
+    products.forEach(product => {
+        const stockClass = product.stock < 5 ? 'text-red-600' : product.stock < 10 ? 'text-yellow-600' : 'text-green-600';
+        const category = product.category ? product.category : 'General';
+        const code = product.barcode ? product.barcode : 'N/A';
+        inner += `
+            <div class="bg-white border rounded-lg p-4 shadow">
+                <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold text-gray-800 text-base leading-tight pr-2">${product.name}</h4>
+                    <button title="Eliminar" onclick="openDeleteProductModal('${product.id}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="space-y-1 text-sm text-gray-600">
+                    <p>Código: ${code}</p>
+                    <p>Precio: ${formatCurrency(product.price)}</p>
+                    <p class="${stockClass}">Stock: ${product.stock} unidades</p>
+                    <p>Categoría: ${category}</p>
+                </div>
+            </div>
+        `;
+    });
+    productsList.innerHTML = inner;
+}
+
+
+        // Generar reportes
+        function generateSalesReport() {
+            const sales = JSON.parse(localStorage.getItem('sales') || '[]');
+            const today = new Date().toDateString();
+            const todaySales = sales.filter(sale => new Date(sale.date).toDateString() === today);
+            
+            const totalSales = todaySales.reduce((sum, sale) => sum + sale.total, 0);
+            const totalTransactions = todaySales.length;
+            
+            const reportDiv = document.getElementById('salesReport');
+            if (reportDiv) {
+                reportDiv.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800">Ventas del Día</h4>
+                            <p class="text-2xl font-bold text-green-600">${formatCurrency(totalSales)}</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800">Transacciones</h4>
+                            <p class="text-2xl font-bold text-blue-600">${totalTransactions}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4 class="font-semibold mb-2">Últimas Ventas</h4>
+                        <div class="space-y-2 max-h-48 overflow-y-auto">
+                            ${todaySales.slice(-5).reverse().map(sale => `
+                                <div class="bg-gray-50 p-3 rounded-lg text-sm">
+                                    <div class="flex justify-between">
+                                        <span>Factura #${sale.invoiceNumber}</span>
+                                        <span class="font-bold">${formatCurrency(sale.total)}</span>
+                                    </div>
+                                    <div class="text-gray-600">
+                                        ${new Date(sale.date).toLocaleTimeString('es-CO')} - ${sale.items.length} productos
+                                    </div>
+                                </div>
+                            `).join('') || '<p class="text-gray-500">No hay ventas hoy</p>'}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function generateInventoryReport() {
+            const reportDiv = document.getElementById('inventoryReport');
+            if (reportDiv) {
+                const lowStockProducts = products.filter(p => p.stock < 5);
+                const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+                
+                reportDiv.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800">Total Productos</h4>
+                            <p class="text-2xl font-bold text-blue-600">${products.length}</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800">Valor Inventario</h4>
+                            <p class="text-2xl font-bold text-purple-600">${formatCurrency(totalValue)}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2 text-red-600">Productos con Poco Stock</h4>
+                        <div class="space-y-2 max-h-48 overflow-y-auto">
+                            ${lowStockProducts.map(product => `
+                                <div class="bg-red-50 border-l-4 border-red-400 p-3 text-sm">
+                                    <div class="font-medium text-red-800">${product.name}</div>
+                                    <div class="text-red-600">Stock: ${product.stock} unidades</div>
+                                </div>
+                            `).join('') || '<p class="text-gray-500">Todos los productos tienen stock suficiente</p>'}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Utilidades
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            const notificationDiv = notification.querySelector('div');
+            
+            notificationText.textContent = message;
+            
+            // Configurar colores según el tipo
+            notificationDiv.className = 'bg-white shadow-lg rounded-lg p-4 border-l-4';
+            const icon = notification.querySelector('i');
+            
+            if (type === 'success') {
+                notificationDiv.classList.add('border-green-500');
+                icon.className = 'fas fa-check-circle text-green-500 mr-3';
+            } else if (type === 'error') {
+                notificationDiv.classList.add('border-red-500');
+                icon.className = 'fas fa-exclamation-circle text-red-500 mr-3';
+            } else {
+                notificationDiv.classList.add('border-blue-500');
+                icon.className = 'fas fa-info-circle text-blue-500 mr-3';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar contador de facturas
+            const savedCounter = localStorage.getItem('invoiceCounter');
+            if (savedCounter) {
+                invoiceCounter = parseInt(savedCounter);
+            }
+            
+            initializeApp();
+            
+            // Scanner input
+            const barcodeInput = document.getElementById('barcodeInput');
+            if (barcodeInput) {
+                barcodeInput.addEventListener('input', function(e) {
+                    const barcode = e.target.value.trim();
+                    if (barcode.length > 8) { // Código mínimo
+                        setTimeout(() => processBarcode(barcode), 100);
+                    }
+                });
+                
+                barcodeInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const barcode = e.target.value.trim();
+                        if (barcode.length > 0) {
+                            processBarcode(barcode);
+                        }
+                    }
+                });
+            }
+            
+            // Cantidad de dinero recibido
+            const receivedAmountInput = document.getElementById('receivedAmount');
+            if (receivedAmountInput) {
+                receivedAmountInput.addEventListener('input', calculateChange);
+                
+                receivedAmountInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const completeBtn = document.getElementById('completeSale');
+                        if (completeBtn && !completeBtn.disabled) {
+                            completeSale();
+                        }
+                    }
+                });
+            }
+            
+            // Cerrar modales con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const paymentModal = document.getElementById('paymentModal');
+                    const quickProductModal = document.getElementById('quickProductModal');
+                    
+                    if (!paymentModal.classList.contains('hidden')) {
+                        closePaymentModal();
+                    }
+                    if (!quickProductModal.classList.contains('hidden')) {
+                        closeQuickProductModal();
+                    }
+                }
+            });
+        });
+
+        // Exponer funciones globalmente para los onclick
+        window.showSection = showSection;
+        window.processPayment = processPayment;
+        window.completeSale = completeSale;
+        window.closePaymentModal = closePaymentModal;
+        window.calculateChange = calculateChange;
+        window.clearCart = clearCart;
+        window.removeFromCart = removeFromCart;
+        window.updateCartQuantity = updateCartQuantity;
+        window.openQuickProductModal = openQuickProductModal;
+        window.closeQuickProductModal = closeQuickProductModal;
+        window.addProductToPOS = addProductToPOS;
+        window.clearBarcode = clearBarcode;
+        window.updateDashboardStats = updateDashboardStats;
+    
+        // === Modal Nuevo Producto (Inventario) ===
+        function addNewProduct() {
+            const modal = document.getElementById('newProductModal');
+            if (!modal) { console.warn('No existe #newProductModal'); return; }
+            ['newName','newBarcode','newPrice','newStock','newCategory'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                const el = document.getElementById('newName');
+                if (el) el.focus();
+            }, 100);
+        }
+        function closeNewProductModal() {
+            const modal = document.getElementById('newProductModal');
+            if (modal) modal.classList.add('hidden');
+        }
+        function saveNewProduct() {
+            const name = (document.getElementById('newName')?.value || '').trim();
+            const barcode = (document.getElementById('newBarcode')?.value || '').trim();
+            const price = parseInt(document.getElementById('newPrice')?.value || '0', 10);
+            const stock = parseInt(document.getElementById('newStock')?.value || '0', 10);
+            const category = (document.getElementById('newCategory')?.value || 'General').trim();
+
+            if (!name) { showNotification('El nombre es obligatorio', 'error'); return; }
+            if (isNaN(price) || price < 0) { showNotification('Precio inválido', 'error'); return; }
+            if (isNaN(stock) || stock < 0) { showNotification('Stock inválido', 'error'); return; }
+
+            if (barcode) {
+                const exists = products.some(p => p.barcode === barcode);
+                if (exists) { showNotification('Ya existe un producto con ese código', 'error'); return; }
+            }
+
+            // Generar un ID numérico incremental robusto
+            const numericIds = products
+                .map(p => typeof p.id === 'number' ? p.id : parseInt(p.id, 10))
+                .filter(n => !isNaN(n));
+            const nextId = (numericIds.length ? Math.max(...numericIds) : 0) + 1;
+
+            products.push({
+                id: nextId,
+                name,
+                barcode: barcode || null,  // opcional
+                price,
+                stock,
+                category
+            });
+
+            localStorage.setItem('products', JSON.stringify(products));
+            displayProducts();
+            if (typeof renderNameSearchOptions === 'function') renderNameSearchOptions();
+            closeNewProductModal();
+            showNotification('Producto agregado al inventario', 'success');
+        }
+
+        // Exponer globalmente
+        window.addNewProduct = addNewProduct;
+        window.closeNewProductModal = closeNewProductModal;
+        window.saveNewProduct = saveNewProduct;
+
+        // Mejorar displayProducts para defaults y formato
+        if (typeof displayProducts === 'function') {
+            const _displayProductsOriginal = displayProducts;
+        }
+        displayProducts = function() {
+            const productsList = document.getElementById('productsList');
+            if (!productsList) return;
+            let html = '';
+            products.forEach(product => {
+                const stockClass = product.stock < 5 ? 'text-red-600' : product.stock < 10 ? 'text-yellow-600' : 'text-green-600';
+                const category = product.category ? product.category : 'General';
+                const code = product.barcode ? product.barcode : 'N/A';
+                html += `
+                    <div class="bg-white border rounded-lg p-4 shadow">
+                        <h4 class="font-semibold text-gray-800 mb-2">${product.name}</h4>
+                        <div class="space-y-1 text-sm text-gray-600">
+                            <p>Código: ${code}</p>
+                            <p>Precio: ${formatCurrency(product.price)}</p>
+                            <p class="${stockClass}">Stock: ${product.stock} unidades</p>
+                            <p>Categoría: ${category}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            productsList.innerHTML = html;
+        };
+
+        // Soporte para cerrar el modal de nuevo producto con ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('newProductModal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeNewProductModal();
+                }
+            }
+        });
+
+        // Guardar con Enter dentro del modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const modal = document.getElementById('newProductModal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    saveNewProduct();
+                }
+            }
+        });
+    
+// === Eliminación de productos (individual) ===
+let productToDeleteId = null;
+function openDeleteProductModal(id) {
+    productToDeleteId = id;
+    const p = products.find(x => String(x.id) === String(id));
+    const nameEl = document.getElementById('deleteProductName');
+    if (nameEl) { nameEl.textContent = p ? p.name : ''; }
+    const modal = document.getElementById('deleteProductModal');
+    if (modal) modal.classList.remove('hidden');
+}
+function closeDeleteProductModal() {
+    const modal = document.getElementById('deleteProductModal');
+    if (modal) modal.classList.add('hidden');
+    productToDeleteId = null;
+}
+function confirmDeleteProduct() {
+    if (productToDeleteId == null) return;
+    const id = String(productToDeleteId);
+    // Remover de inventario
+    products = products.filter(p => String(p.id) != id);
+    localStorage.setItem('products', JSON.stringify(products));
+    // Remover del carrito si estaba
+    if (Array.isArray(cart) && cart.length) {
+        cart = cart.filter(item => String(item.id) != id);
+        if (typeof loadCartForPOS === 'function') loadCartForPOS();
+    }
+    // Refrescar UI
+    if (typeof displayProducts === 'function') displayProducts();
+    if (typeof updateDashboardStats === 'function') updateDashboardStats();
+    if (typeof renderNameSearchOptions === 'function') renderNameSearchOptions();
+    closeDeleteProductModal();
+    showNotification('Producto eliminado del inventario', 'success');
+}
+document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('deleteProductModal');
+    if (!modal) return;
+    const isOpen = !modal.classList.contains('hidden');
+    if (!isOpen) return;
+    if (e.key === 'Enter') { confirmDeleteProduct(); }
+    if (e.key === 'Escape') { closeDeleteProductModal(); }
+});
+
+// === Búsqueda por nombre y agregado al carrito (inventario) ===
+function renderNameSearchOptions() {
+    const dl = document.getElementById('productOptions');
+    if (!dl) return;
+    dl.innerHTML = products.map(p => `<option value="${p.name}">`).join('');
+}
+function addProductByName() {
+    const input = document.getElementById('nameSearchInput');
+    if (!input) return;
+    const query = input.value.trim().toLowerCase();
+    if (!query) { showNotification('Escribe un nombre de producto', 'error'); return; }
+    let product = products.find(p => p.name.toLowerCase() === query);
+    if (!product) product = products.find(p => p.name.toLowerCase().includes(query));
+    if (!product) { showNotification('Producto no encontrado en inventario', 'error'); return; }
+    if (product.stock && product.stock <= 0) { showNotification(`${product.name} sin stock disponible`, 'error'); return; }
+    addToCart(product, 1);
+    input.value = '';
+    showNotification(`${product.name} agregado al carrito`, 'success');
+}
+window.openDeleteProductModal = openDeleteProductModal;
+window.closeDeleteProductModal = closeDeleteProductModal;
+window.confirmDeleteProduct = confirmDeleteProduct;
+window.addProductByName = addProductByName;
+window.renderNameSearchOptions = renderNameSearchOptions;
+</script>
+
+    <!-- Modal Nuevo Producto (Inventario) -->
+    <div id="newProductModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Nuevo Producto (Inventario)</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre</label>
+                    <input type="text" id="newName" class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none" placeholder="Ej: Silicona, Hoja tamaño carta, Lápiz">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Código de barras (opcional)</label>
+                    <input type="text" id="newBarcode" class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none" placeholder="Déjalo vacío si no tiene">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Precio (COP)</label>
+                        <input type="number" id="newPrice" step="1" min="0" class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Stock</label>
+                        <input type="number" id="newStock" step="1" min="0" class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Categoría</label>
+                    <input type="text" id="newCategory" class="w-full p-3 border rounded-lg focus:border-blue-500 focus:outline-none" placeholder="Ej: Papelería, Abarrotes, Hogar">
+                </div>
+                <div class="flex space-x-3 pt-4">
+                    <button onclick="closeNewProductModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition-colors">Cancelar</button>
+                    <button onclick="saveNewProduct()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Modal Eliminar Producto -->
+    <div id="deleteProductModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" onclick="if(event.target.id==='deleteProductModal'){closeDeleteProductModal()}">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-trash text-red-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800">Eliminar producto</h3>
+                <p class="text-gray-600 mt-1">¿Seguro que deseas eliminar <span id="deleteProductName" class="font-semibold text-gray-800"></span> del inventario?</p>
+            </div>
+            <div class="flex gap-3 mt-4">
+                <button onclick="closeDeleteProductModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg">Cancelar</button>
+                <button onclick="confirmDeleteProduct()" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
